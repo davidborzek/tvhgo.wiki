@@ -47,6 +47,8 @@ For example, to configure the tvheadend password:
 TVHGO_TVHEADEND_PASSWORD=<YOUR_PASSWORD>
 ```
 
+You can also find the environment variable name for each options in the [Options Overview](#options).
+
 # Options
 
 These configuration options are available.
@@ -114,3 +116,60 @@ Password of the tvheadend server.
 - Type: `string`
 
 > **Note:** It is recommended to configure the tvheadend password via a environment variable.
+
+## database
+
+Database specific config.
+
+### path
+
+Path of the database file.
+
+- Environment Variable: `TVHGO_DATABASE_PATH`
+- Type: `string`
+- Default: `./tvhgo.db`
+
+> Note: The default for the docker image is `/data/tvhgo.db`.
+
+## auth
+
+Auth specific config.
+
+### session
+
+Session specific config.
+
+### cookie_name
+
+The name of the session cookie.
+
+- Environment Variable: `TVHGO_AUTH_SESSION_COOKIE_NAME`
+- Type: `string`
+- Default: `tvhgo_session`
+
+### cookie_secure
+
+Sets the `secure` attribute of the session cookie. 
+When this is set to `true` the cookie is only sent to a server with when HTTPS is enabled.
+
+- Environment Variable: `TVHGO_AUTH_SESSION_COOKIE_SECURE`
+- Type: `boolean`
+- Default: `false`
+
+> Note: If you use tvhgo behind a reverse proxy with HTTPS enabled, you should also enable this option.
+
+### maximum_inactive_lifetime
+
+The maximum inactive lifetime of a session. This configures the maximum lifetime of the session after the last login.
+
+- Environment Variable: `TVHGO_AUTH_SESSION_MAXIMUM_INACTIVE_LIFETIME`
+- Type: `time.Duration`
+- Default: `168h` (7 days)
+
+### maximum_lifetime
+
+The maximum lifetime of a session.
+
+- Environment Variable: `TVHGO_AUTH_SESSION_MAXIMUM_LIFETIME`
+- Type: `time.Duration`
+- Default: `720h` (30 days)
