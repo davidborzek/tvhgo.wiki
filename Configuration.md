@@ -173,3 +173,11 @@ The maximum lifetime of a session.
 - Environment Variable: `TVHGO_AUTH_SESSION_MAXIMUM_LIFETIME`
 - Type: `time.Duration`
 - Default: `720h` (30 days)
+
+### token_rotation_interval
+
+The rotation interval of the token.
+
+- Environment Variable: `TVHGO_AUTH_SESSION_TOKEN_ROTATION_INTERVAL`
+- Type: `time.Duration`
+- Default: `30m`
