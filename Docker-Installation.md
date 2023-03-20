@@ -19,7 +19,7 @@ docker run -d \
   --name tvhgo \
   -p 8080:8080 \
   -e 'TVHGO_TVHEADEND_HOST=<TVHEADEND_HOST>' \
-  -v /path/to/store/data:/data \
+  -v /path/to/store/data:/tvhgo \
   --restart unless-stopped \
   ghcr.io/davidborzek/tvhgo:latest
 ```
