@@ -26,7 +26,7 @@ database:
   path: ./tvhgo.db
 ```
 
-tvhgo will search for a config files at the following path with the following order:
+tvhgo will search for a config files at the following paths with the following order:
 
 - ./config.yml
 - ./config.yaml
