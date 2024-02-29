@@ -63,7 +63,6 @@ Bind host of the http server.
 
 - Environment Variable: `TVHGO_SERVER_HOST`
 - Type: `string`
-- Default: ``
 
 ### post
 
@@ -181,3 +180,23 @@ The rotation interval of the token.
 - Environment Variable: `TVHGO_AUTH_SESSION_TOKEN_ROTATION_INTERVAL`
 - Type: `time.Duration`
 - Default: `30m`
+
+### cleanup_interval
+
+The interval of the scheduler to cleanup expired sessions. 
+
+- Environment Variable: `TVHGO_AUTH_SESSION_CLEANUP_INTERVAL`
+- Type: `time.Duration`
+- Default: `12h`
+
+### totp
+
+TOTP ([Time-based one-time password](https://en.wikipedia.org/wiki/Time-based_one-time_password)) auth specific config.
+
+### issuer
+
+The totp issuer.
+
+- Environment Variable: `TVHGO_AUTH_TOTP_ISSUER`
+- Type: `string`
+- Default: `tvhgo`
