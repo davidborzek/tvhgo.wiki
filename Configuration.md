@@ -72,6 +72,26 @@ Bind port of the http server. Ports below `1024` may require root rights.
 - Type: `int`
 - Default: `8080`
 
+## log
+
+Logging config.
+
+### level
+
+The log level.
+
+- Environment Variable: `TVHGO_LOG_LEVEL`
+- Type: `enum` (`debug`, `info`, `warning`, `error`, `fatal`)
+- Default: `info`
+
+### format
+
+The log format.
+
+- Environment Variable: `TVHGO_LOG_FORMAT`
+- Type: `enum` (`console`, `json`)
+- Default: `console`
+
 ## tvheadend
 
 Tvheadend specific config.
@@ -200,3 +220,47 @@ The totp issuer.
 - Environment Variable: `TVHGO_AUTH_TOTP_ISSUER`
 - Type: `string`
 - Default: `tvhgo`
+
+## metrics
+
+Metrics config.
+
+### enabled
+
+This enables the metrics endpoint exposing metrics in the prometheus format.
+
+- Environment Variable: `TVHGO_METRICS_ENABLED`
+- Type: `boolean`
+- Default: `false`
+
+### path
+
+The http path where the metrics are exposed.
+
+- Environment Variable: `TVHGO_METRICS_PATH`
+- Type: `string`
+- Default: `/metrics`
+
+### port
+
+The http port of the metrics server.
+
+- Environment Variable: `TVHGO_METRICS_PORT`
+- Type: `int`
+- Default: `8081`
+
+> NOTE: This cannot be the same port as the normal tvhgo http server.
+
+### host
+
+Bind host of the metrics http server
+
+- Environment Variable: `TVHGO_METRICS_HOST`
+- Type: `string`
+
+### token
+
+Bearer authentication token of the http metrics endpoint.
+
+- Environment Variable: `TVHGO_METRICS_TOKEN`
+- Type: `string`
